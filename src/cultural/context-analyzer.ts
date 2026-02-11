@@ -392,11 +392,11 @@ export class CulturalContextAnalyzer {
     const lowerText = text.toLowerCase();
     
     // Language-specific formality markers
-    const formalityMarkers: Record<SupportedLanguage, {
+    const formalityMarkers: Partial<Record<SupportedLanguage, {
       informal: string[];
       formal: string[];
       veryFormal: string[];
-    }> = {
+    }>> = {
       [SupportedLanguage.EN]: {
         informal: ['hey', 'hi', 'yeah', 'yep', 'nope', 'gonna', 'wanna'],
         formal: ['please', 'kindly', 'would you', 'could you', 'sir', 'madam'],
