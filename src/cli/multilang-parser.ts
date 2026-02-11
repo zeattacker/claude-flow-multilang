@@ -337,7 +337,7 @@ const COMMAND_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = 
 /**
  * Common phrases and their command mappings
  */
-const PHRASE_PATTERNS: Record<SupportedLanguage, Array<{ pattern: RegExp; command: string; action?: string }>> = {
+const PHRASE_PATTERNS: Partial<Record<SupportedLanguage, Array<{ pattern: RegExp; command: string; action?: string }>>> = {
   [SupportedLanguage.EN]: [
     { pattern: /create\s+(?:a\s+)?new\s+(\w+)/i, command: 'create', action: '$1' },
     { pattern: /build\s+(?:the\s+)?(\w+)/i, command: 'build', action: '$1' },
