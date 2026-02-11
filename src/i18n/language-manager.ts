@@ -71,6 +71,10 @@ const LANGUAGE_PATTERNS: Record<SupportedLanguage, RegExp[]> = {
     /[\u0900-\u097f]+/g, // Devanagari script
     /\b(और|या|लेकिन|में|के साथ)\b/gi,
   ],
+  [SupportedLanguage.ID]: [
+    /\b(dan|atau|tetapi|di|ke|dari|untuk|dengan|yang|ini|itu)\b/gi,
+    /\b(adalah|akan|bisa|harus|sudah|belum|tidak|bukan)\b/gi,
+  ],
 };
 
 /**
