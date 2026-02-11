@@ -527,6 +527,7 @@ export class MultilingualCommandParser {
         [SupportedLanguage.TH]: 'สร้างทรัพยากรใหม่',
         [SupportedLanguage.IT]: 'Crea una nuova risorsa',
         [SupportedLanguage.HI]: 'नया संसाधन बनाएं',
+        [SupportedLanguage.ID]: 'Buat sumber daya baru',
       },
       // Add more help texts...
     };
