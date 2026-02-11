@@ -349,7 +349,15 @@ export class LanguageManager {
     ]);
     this.intentPatterns.set(SupportedLanguage.RU, ruPatterns);
     
-    // Add more language patterns as needed...
+    // Indonesian patterns
+    const idPatterns = new Map<string, RegExp>([
+      ['create', /\b(buat|membuat|ciptakan|bikin)\b.*?(?<target>\w+)/i],
+      ['delete', /\b(hapus|menghapus|buang|hilangkan)\b.*?(?<target>\w+)/i],
+      ['update', /\b(perbarui|ubah|mengubah|edit|sunting)\b.*?(?<target>\w+)/i],
+      ['search', /\b(cari|mencari|temukan|telusuri)\b.*?(?<query>.*)/i],
+      ['help', /\b(bantuan|tolong|bantu|panduan)\b/i],
+    ]);
+    this.intentPatterns.set(SupportedLanguage.ID, idPatterns);
   }
 
   /**
