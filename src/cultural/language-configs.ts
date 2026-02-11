@@ -288,6 +288,7 @@ export function formatCurrencyByLocale(
     [SupportedLanguage.TH]: 'THB',
     [SupportedLanguage.IT]: 'EUR',
     [SupportedLanguage.HI]: 'INR',
+    [SupportedLanguage.ID]: 'IDR',
   };
   
   const selectedCurrency = currency || currencyMap[language] || 'USD';
