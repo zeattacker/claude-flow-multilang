@@ -317,6 +317,12 @@ const TIME_BASED_GREETINGS: Record<SupportedLanguage, Record<string, string>> = 
     evening: 'İyi akşamlar',
     night: 'İyi geceler',
   },
+  [SupportedLanguage.ID]: {
+    morning: 'Selamat pagi',
+    afternoon: 'Selamat siang',
+    evening: 'Selamat sore',
+    night: 'Selamat malam',
+  },
 };
 
 /**
