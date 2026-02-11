@@ -21,6 +21,7 @@ export enum SupportedLanguage {
   TH = 'th',       // ไทย
   IT = 'it',       // Italiano
   HI = 'hi',       // हिन्दी
+  ID = 'id',       // Bahasa Indonesia
 }
 
 /**
