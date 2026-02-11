@@ -67,6 +67,25 @@ export const EXTENDED_CULTURAL_CONFIGS: Record<SupportedLanguage.TH | SupportedL
       other: 'n > 1',
     },
   },
+
+  [SupportedLanguage.ID]: {
+    language: SupportedLanguage.ID,
+    region: 'ID',
+    timezone: 'Asia/Jakarta',
+    dateFormat: 'DD/MM/YYYY',
+    numberFormat: '1.234,56',
+    currencyFormat: 'Rp1.234.567',
+    formalityLevel: 'formal',
+    businessEtiquette: {
+      greetingStyle: 'Selamat pagi',
+      communicationStyle: 'indirect',
+      decisionMaking: 'hierarchical',
+    },
+    writingDirection: 'ltr',
+    pluralizationRules: {
+      other: 'true', // Indonesian doesn't use grammatical plural forms
+    },
+  },
 };
 
 /**
