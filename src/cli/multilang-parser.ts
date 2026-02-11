@@ -305,6 +305,33 @@ const COMMAND_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = 
     'मेमोरी': 'memory',
     'कार्यप्रवाह': 'workflow',
   },
+
+  [SupportedLanguage.ID]: {
+    'buat': 'create',
+    'membuat': 'create',
+    'bangun': 'build',
+    'membangun': 'build',
+    'uji': 'test',
+    'menguji': 'test',
+    'tes': 'test',
+    'deploy': 'deploy',
+    'pasang': 'deploy',
+    'bantuan': 'help',
+    'tolong': 'help',
+    'mulai': 'start',
+    'jalankan': 'start',
+    'berhenti': 'stop',
+    'hentikan': 'stop',
+    'status': 'status',
+    'keadaan': 'status',
+    'konfigurasi': 'config',
+    'pengaturan': 'config',
+    'inisialisasi': 'init',
+    'gerombolan': 'swarm',
+    'agen': 'agent',
+    'memori': 'memory',
+    'alurkerja': 'workflow',
+  },
 };
 
 /**
