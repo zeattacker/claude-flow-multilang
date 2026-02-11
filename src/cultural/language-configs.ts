@@ -8,7 +8,7 @@ import { SupportedLanguage, CulturalContext } from '../polyglot/types.js';
 /**
  * Extended cultural configurations for new languages
  */
-export const EXTENDED_CULTURAL_CONFIGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI, CulturalContext> = {
+export const EXTENDED_CULTURAL_CONFIGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI | SupportedLanguage.ID, CulturalContext> = {
   [SupportedLanguage.TH]: {
     language: SupportedLanguage.TH,
     region: 'TH',
