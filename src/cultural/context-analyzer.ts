@@ -477,10 +477,10 @@ export class CulturalContextAnalyzer {
     
     // Business context indicators
     const businessIndicators = {
-      meeting: ['meeting', 'встреча', '会議', '会议', '회의'],
-      presentation: ['presentation', 'презентация', 'プレゼン', '演示', '발표'],
-      negotiation: ['negotiation', 'переговоры', '交渉', '谈判', '협상'],
-      contract: ['contract', 'договор', '契約', '合同', '계약'],
+      meeting: ['meeting', 'встреча', '会議', '会议', '회의', 'rapat', 'pertemuan'],
+      presentation: ['presentation', 'презентация', 'プレゼン', '演示', '발표', 'presentasi'],
+      negotiation: ['negotiation', 'переговоры', '交渉', '谈判', '협상', 'negosiasi'],
+      contract: ['contract', 'договор', '契約', '合同', '계약', 'kontrak', 'perjanjian'],
     };
     
     // Check for business context
