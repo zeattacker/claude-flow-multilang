@@ -95,6 +95,7 @@ const COMMON_PHRASES: Record<SupportedLanguage, string[]> = {
   [SupportedLanguage.TH]: ['สวัสดี', 'กรุณา', 'ขอบคุณ', 'ใช่', 'ไม่'],
   [SupportedLanguage.IT]: ['ciao', 'per favore', 'grazie', 'sì', 'no'],
   [SupportedLanguage.HI]: ['नमस्ते', 'कृपया', 'धन्यवाद', 'हाँ', 'नहीं'],
+  [SupportedLanguage.ID]: ['halo', 'tolong', 'terima kasih', 'ya', 'tidak'],
 };
 
 /**
