@@ -250,7 +250,7 @@ const CULTURAL_CONFIGS: Partial<Record<SupportedLanguage, CulturalContext>> = {
 /**
  * Time-based greetings for different cultures
  */
-const TIME_BASED_GREETINGS: Record<SupportedLanguage, Record<string, string>> = {
+const TIME_BASED_GREETINGS: Partial<Record<SupportedLanguage, Record<string, string>>> = {
   [SupportedLanguage.EN]: {
     morning: 'Good morning',
     afternoon: 'Good afternoon',
