@@ -71,6 +71,10 @@ const LANGUAGE_PATTERNS: Record<SupportedLanguage, RegExp[]> = {
     /[\u0900-\u097f]+/g, // Devanagari script
     /\b(और|या|लेकिन|में|के साथ)\b/gi,
   ],
+  [SupportedLanguage.ID]: [
+    /\b(dan|atau|tetapi|di|ke|dari|untuk|dengan|yang|ini|itu)\b/gi,
+    /\b(adalah|akan|bisa|harus|sudah|belum|tidak|bukan)\b/gi,
+  ],
 };
 
 /**
@@ -91,6 +95,7 @@ const COMMON_PHRASES: Record<SupportedLanguage, string[]> = {
   [SupportedLanguage.TH]: ['สวัสดี', 'กรุณา', 'ขอบคุณ', 'ใช่', 'ไม่'],
   [SupportedLanguage.IT]: ['ciao', 'per favore', 'grazie', 'sì', 'no'],
   [SupportedLanguage.HI]: ['नमस्ते', 'कृपया', 'धन्यवाद', 'हाँ', 'नहीं'],
+  [SupportedLanguage.ID]: ['halo', 'tolong', 'terima kasih', 'ya', 'tidak'],
 };
 
 /**
@@ -245,6 +250,7 @@ export class LanguageManager {
       [SupportedLanguage.TH]: 'TH',
       [SupportedLanguage.IT]: 'IT',
       [SupportedLanguage.HI]: 'HI',
+      [SupportedLanguage.ID]: 'ID',
     };
     return prefixes[language] || 'UNKNOWN';
   }
@@ -343,7 +349,15 @@ export class LanguageManager {
     ]);
     this.intentPatterns.set(SupportedLanguage.RU, ruPatterns);
     
-    // Add more language patterns as needed...
+    // Indonesian patterns
+    const idPatterns = new Map<string, RegExp>([
+      ['create', /\b(buat|membuat|ciptakan|bikin)\b.*?(?<target>\w+)/i],
+      ['delete', /\b(hapus|menghapus|buang|hilangkan)\b.*?(?<target>\w+)/i],
+      ['update', /\b(perbarui|ubah|mengubah|edit|sunting)\b.*?(?<target>\w+)/i],
+      ['search', /\b(cari|mencari|temukan|telusuri)\b.*?(?<query>.*)/i],
+      ['help', /\b(bantuan|tolong|bantu|panduan)\b/i],
+    ]);
+    this.intentPatterns.set(SupportedLanguage.ID, idPatterns);
   }
 
   /**

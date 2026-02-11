@@ -9,7 +9,7 @@ import { ILogger } from '../core/logger.js';
 /**
  * Cultural configurations for each supported language/region
  */
-const CULTURAL_CONFIGS: Record<SupportedLanguage, CulturalContext> = {
+const CULTURAL_CONFIGS: Partial<Record<SupportedLanguage, CulturalContext>> = {
   [SupportedLanguage.EN]: {
     language: SupportedLanguage.EN,
     region: 'US',
@@ -226,12 +226,31 @@ const CULTURAL_CONFIGS: Record<SupportedLanguage, CulturalContext> = {
       other: 'n != 1',
     },
   },
+
+  [SupportedLanguage.ID]: {
+    language: SupportedLanguage.ID,
+    region: 'ID',
+    timezone: 'Asia/Jakarta',
+    dateFormat: 'DD/MM/YYYY',
+    numberFormat: '1.234,56',
+    currencyFormat: 'Rp1.234.567',
+    formalityLevel: 'formal',
+    businessEtiquette: {
+      greetingStyle: 'Selamat pagi/Halo',
+      communicationStyle: 'indirect',
+      decisionMaking: 'hierarchical',
+    },
+    writingDirection: 'ltr',
+    pluralizationRules: {
+      other: 'true', // Indonesian doesn't use grammatical plural forms
+    },
+  },
 };
 
 /**
  * Time-based greetings for different cultures
  */
-const TIME_BASED_GREETINGS: Record<SupportedLanguage, Record<string, string>> = {
+const TIME_BASED_GREETINGS: Partial<Record<SupportedLanguage, Record<string, string>>> = {
   [SupportedLanguage.EN]: {
     morning: 'Good morning',
     afternoon: 'Good afternoon',
@@ -298,6 +317,12 @@ const TIME_BASED_GREETINGS: Record<SupportedLanguage, Record<string, string>> = 
     evening: 'İyi akşamlar',
     night: 'İyi geceler',
   },
+  [SupportedLanguage.ID]: {
+    morning: 'Selamat pagi',
+    afternoon: 'Selamat siang',
+    evening: 'Selamat sore',
+    night: 'Selamat malam',
+  },
 };
 
 /**
@@ -322,8 +347,9 @@ export class CulturalContextAnalyzer {
       timeOfDay?: Date;
     },
   ): Promise<CulturalContext> {
-    // Get base cultural configuration
-    const baseContext = { ...CULTURAL_CONFIGS[language] };
+    // Get base cultural configuration (fallback to English if not defined)
+    const config = CULTURAL_CONFIGS[language] || CULTURAL_CONFIGS[SupportedLanguage.EN]!;
+    const baseContext = { ...config };
     
     // Override with provided options
     if (options?.region) {
@@ -366,11 +392,11 @@ export class CulturalContextAnalyzer {
     const lowerText = text.toLowerCase();
     
     // Language-specific formality markers
-    const formalityMarkers: Record<SupportedLanguage, {
+    const formalityMarkers: Partial<Record<SupportedLanguage, {
       informal: string[];
       formal: string[];
       veryFormal: string[];
-    }> = {
+    }>> = {
       [SupportedLanguage.EN]: {
         informal: ['hey', 'hi', 'yeah', 'yep', 'nope', 'gonna', 'wanna'],
         formal: ['please', 'kindly', 'would you', 'could you', 'sir', 'madam'],
@@ -391,7 +417,11 @@ export class CulturalContextAnalyzer {
         formal: ['요', '습니다', '세요', '씨'],
         veryFormal: ['십니다', '하십시오', '님', '귀하'],
       },
-      // Add more languages as needed
+      [SupportedLanguage.ID]: {
+        informal: ['gue', 'lo', 'nih', 'dong', 'aja', 'banget', 'nggak'],
+        formal: ['anda', 'silakan', 'mohon', 'bapak', 'ibu', 'saudara'],
+        veryFormal: ['yang terhormat', 'dengan hormat', 'yang mulia', 'yang kami hormati'],
+      },
     };
     
     const markers = formalityMarkers[language];
@@ -448,10 +478,10 @@ export class CulturalContextAnalyzer {
     
     // Business context indicators
     const businessIndicators = {
-      meeting: ['meeting', 'встреча', '会議', '会议', '회의'],
-      presentation: ['presentation', 'презентация', 'プレゼン', '演示', '발표'],
-      negotiation: ['negotiation', 'переговоры', '交渉', '谈判', '협상'],
-      contract: ['contract', 'договор', '契約', '合同', '계약'],
+      meeting: ['meeting', 'встреча', '会議', '会议', '회의', 'rapat', 'pertemuan'],
+      presentation: ['presentation', 'презентация', 'プレゼン', '演示', '발표', 'presentasi'],
+      negotiation: ['negotiation', 'переговоры', '交渉', '谈判', '협상', 'negosiasi'],
+      contract: ['contract', 'договор', '契約', '合同', '계약', 'kontrak', 'perjanjian'],
     };
     
     // Check for business context

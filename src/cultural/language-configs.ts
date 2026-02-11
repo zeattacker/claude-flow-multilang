@@ -8,7 +8,7 @@ import { SupportedLanguage, CulturalContext } from '../polyglot/types.js';
 /**
  * Extended cultural configurations for new languages
  */
-export const EXTENDED_CULTURAL_CONFIGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI, CulturalContext> = {
+export const EXTENDED_CULTURAL_CONFIGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI | SupportedLanguage.ID, CulturalContext> = {
   [SupportedLanguage.TH]: {
     language: SupportedLanguage.TH,
     region: 'TH',
@@ -67,6 +67,25 @@ export const EXTENDED_CULTURAL_CONFIGS: Record<SupportedLanguage.TH | SupportedL
       other: 'n > 1',
     },
   },
+
+  [SupportedLanguage.ID]: {
+    language: SupportedLanguage.ID,
+    region: 'ID',
+    timezone: 'Asia/Jakarta',
+    dateFormat: 'DD/MM/YYYY',
+    numberFormat: '1.234,56',
+    currencyFormat: 'Rp1.234.567',
+    formalityLevel: 'formal',
+    businessEtiquette: {
+      greetingStyle: 'Selamat pagi',
+      communicationStyle: 'indirect',
+      decisionMaking: 'hierarchical',
+    },
+    writingDirection: 'ltr',
+    pluralizationRules: {
+      other: 'true', // Indonesian doesn't use grammatical plural forms
+    },
+  },
 };
 
 /**
@@ -87,12 +106,13 @@ export const LANGUAGE_LOCALES: Record<SupportedLanguage, string> = {
   [SupportedLanguage.TH]: 'th-TH',
   [SupportedLanguage.IT]: 'it-IT',
   [SupportedLanguage.HI]: 'hi-IN',
+  [SupportedLanguage.ID]: 'id-ID',
 };
 
 /**
  * Extended time-based greetings
  */
-export const EXTENDED_TIME_GREETINGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI, Record<string, string>> = {
+export const EXTENDED_TIME_GREETINGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI | SupportedLanguage.ID, Record<string, string>> = {
   [SupportedLanguage.TH]: {
     morning: 'สวัสดีตอนเช้า',
     afternoon: 'สวัสดีตอนบ่าย',
@@ -110,6 +130,12 @@ export const EXTENDED_TIME_GREETINGS: Record<SupportedLanguage.TH | SupportedLan
     afternoon: 'शुभ दोपहर',
     evening: 'शुभ संध्या',
     night: 'शुभ रात्रि',
+  },
+  [SupportedLanguage.ID]: {
+    morning: 'Selamat pagi',
+    afternoon: 'Selamat siang',
+    evening: 'Selamat sore',
+    night: 'Selamat malam',
   },
 };
 
@@ -206,6 +232,12 @@ export const BUSINESS_TEMPLATES: Record<SupportedLanguage, {
     meetingRequest: 'मैं {topic} पर चर्चा करने के लिए एक बैठक निर्धारित करना चाहूंगा।',
     thankYou: 'आपके समय और ध्यान के लिए धन्यवाद।',
   },
+  [SupportedLanguage.ID]: {
+    emailOpening: 'Yth. {name},',
+    emailClosing: 'Hormat kami,',
+    meetingRequest: 'Saya ingin menjadwalkan pertemuan untuk membahas {topic}.',
+    thankYou: 'Terima kasih atas waktu dan perhatian Anda.',
+  },
 };
 
 /**
@@ -256,6 +288,7 @@ export function formatCurrencyByLocale(
     [SupportedLanguage.TH]: 'THB',
     [SupportedLanguage.IT]: 'EUR',
     [SupportedLanguage.HI]: 'INR',
+    [SupportedLanguage.ID]: 'IDR',
   };
   
   const selectedCurrency = currency || currencyMap[language] || 'USD';

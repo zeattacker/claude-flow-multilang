@@ -305,12 +305,39 @@ const COMMAND_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = 
     'मेमोरी': 'memory',
     'कार्यप्रवाह': 'workflow',
   },
+
+  [SupportedLanguage.ID]: {
+    'buat': 'create',
+    'membuat': 'create',
+    'bangun': 'build',
+    'membangun': 'build',
+    'uji': 'test',
+    'menguji': 'test',
+    'tes': 'test',
+    'deploy': 'deploy',
+    'pasang': 'deploy',
+    'bantuan': 'help',
+    'tolong': 'help',
+    'mulai': 'start',
+    'jalankan': 'start',
+    'berhenti': 'stop',
+    'hentikan': 'stop',
+    'status': 'status',
+    'keadaan': 'status',
+    'konfigurasi': 'config',
+    'pengaturan': 'config',
+    'inisialisasi': 'init',
+    'gerombolan': 'swarm',
+    'agen': 'agent',
+    'memori': 'memory',
+    'alurkerja': 'workflow',
+  },
 };
 
 /**
  * Common phrases and their command mappings
  */
-const PHRASE_PATTERNS: Record<SupportedLanguage, Array<{ pattern: RegExp; command: string; action?: string }>> = {
+const PHRASE_PATTERNS: Partial<Record<SupportedLanguage, Array<{ pattern: RegExp; command: string; action?: string }>>> = {
   [SupportedLanguage.EN]: [
     { pattern: /create\s+(?:a\s+)?new\s+(\w+)/i, command: 'create', action: '$1' },
     { pattern: /build\s+(?:the\s+)?(\w+)/i, command: 'build', action: '$1' },
@@ -500,6 +527,7 @@ export class MultilingualCommandParser {
         [SupportedLanguage.TH]: 'สร้างทรัพยากรใหม่',
         [SupportedLanguage.IT]: 'Crea una nuova risorsa',
         [SupportedLanguage.HI]: 'नया संसाधन बनाएं',
+        [SupportedLanguage.ID]: 'Buat sumber daya baru',
       },
       // Add more help texts...
     };
