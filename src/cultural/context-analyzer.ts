@@ -416,7 +416,11 @@ export class CulturalContextAnalyzer {
         formal: ['요', '습니다', '세요', '씨'],
         veryFormal: ['십니다', '하십시오', '님', '귀하'],
       },
-      // Add more languages as needed
+      [SupportedLanguage.ID]: {
+        informal: ['gue', 'lo', 'nih', 'dong', 'aja', 'banget', 'nggak'],
+        formal: ['anda', 'silakan', 'mohon', 'bapak', 'ibu', 'saudara'],
+        veryFormal: ['yang terhormat', 'dengan hormat', 'yang mulia', 'yang kami hormati'],
+      },
     };
     
     const markers = formalityMarkers[language];
