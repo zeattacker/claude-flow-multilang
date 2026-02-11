@@ -112,7 +112,7 @@ export const LANGUAGE_LOCALES: Record<SupportedLanguage, string> = {
 /**
  * Extended time-based greetings
  */
-export const EXTENDED_TIME_GREETINGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI, Record<string, string>> = {
+export const EXTENDED_TIME_GREETINGS: Record<SupportedLanguage.TH | SupportedLanguage.IT | SupportedLanguage.HI | SupportedLanguage.ID, Record<string, string>> = {
   [SupportedLanguage.TH]: {
     morning: 'สวัสดีตอนเช้า',
     afternoon: 'สวัสดีตอนบ่าย',
