@@ -9,7 +9,7 @@ import { ILogger } from '../core/logger.js';
 /**
  * Cultural configurations for each supported language/region
  */
-const CULTURAL_CONFIGS: Record<SupportedLanguage, CulturalContext> = {
+const CULTURAL_CONFIGS: Partial<Record<SupportedLanguage, CulturalContext>> = {
   [SupportedLanguage.EN]: {
     language: SupportedLanguage.EN,
     region: 'US',
