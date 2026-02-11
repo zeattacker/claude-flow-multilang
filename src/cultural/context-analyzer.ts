@@ -347,8 +347,9 @@ export class CulturalContextAnalyzer {
       timeOfDay?: Date;
     },
   ): Promise<CulturalContext> {
-    // Get base cultural configuration
-    const baseContext = { ...CULTURAL_CONFIGS[language] };
+    // Get base cultural configuration (fallback to English if not defined)
+    const config = CULTURAL_CONFIGS[language] || CULTURAL_CONFIGS[SupportedLanguage.EN]!;
+    const baseContext = { ...config };
     
     // Override with provided options
     if (options?.region) {
