@@ -106,6 +106,7 @@ export const LANGUAGE_LOCALES: Record<SupportedLanguage, string> = {
   [SupportedLanguage.TH]: 'th-TH',
   [SupportedLanguage.IT]: 'it-IT',
   [SupportedLanguage.HI]: 'hi-IN',
+  [SupportedLanguage.ID]: 'id-ID',
 };
 
 /**
