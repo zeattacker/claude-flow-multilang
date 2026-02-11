@@ -131,6 +131,12 @@ export const EXTENDED_TIME_GREETINGS: Record<SupportedLanguage.TH | SupportedLan
     evening: 'शुभ संध्या',
     night: 'शुभ रात्रि',
   },
+  [SupportedLanguage.ID]: {
+    morning: 'Selamat pagi',
+    afternoon: 'Selamat siang',
+    evening: 'Selamat sore',
+    night: 'Selamat malam',
+  },
 };
 
 /**
