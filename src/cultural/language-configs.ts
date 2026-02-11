@@ -232,6 +232,12 @@ export const BUSINESS_TEMPLATES: Record<SupportedLanguage, {
     meetingRequest: 'मैं {topic} पर चर्चा करने के लिए एक बैठक निर्धारित करना चाहूंगा।',
     thankYou: 'आपके समय और ध्यान के लिए धन्यवाद।',
   },
+  [SupportedLanguage.ID]: {
+    emailOpening: 'Yth. {name},',
+    emailClosing: 'Hormat kami,',
+    meetingRequest: 'Saya ingin menjadwalkan pertemuan untuk membahas {topic}.',
+    thankYou: 'Terima kasih atas waktu dan perhatian Anda.',
+  },
 };
 
 /**
