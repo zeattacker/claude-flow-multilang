@@ -250,6 +250,7 @@ export class LanguageManager {
       [SupportedLanguage.TH]: 'TH',
       [SupportedLanguage.IT]: 'IT',
       [SupportedLanguage.HI]: 'HI',
+      [SupportedLanguage.ID]: 'ID',
     };
     return prefixes[language] || 'UNKNOWN';
   }
